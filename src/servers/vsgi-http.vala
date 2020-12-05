@@ -60,7 +60,10 @@ namespace VSGI.HTTP {
 			if (finished) {
 				throw new IOError.CONNECTION_CLOSED ("Connection closed by peer.");
 			}
-			server.unpause_message (message);
+			/* if the response type is chunked, we need to unpause the message to send away data */
+			if (message.response_headers.get_encoding () == Soup.Encoding.CHUNKED) {
+				server.unpause_message (message);
+			}
 			return true;
 		}
 
@@ -68,7 +71,11 @@ namespace VSGI.HTTP {
 			if (finished) {
 				throw new IOError.CONNECTION_CLOSED ("Connection closed by peer.");
 			}
-			message.response_body.complete ();
+			if (message.response_headers.get_encoding () == Soup.Encoding.CHUNKED) {
+				message.response_body.complete ();
+			}
+			/* send the message right away */
+			server.unpause_message (message);
 			return true;
 		}
 	}
