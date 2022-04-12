@@ -245,15 +245,9 @@ namespace VSGI.HTTP {
 		private Soup.ServerListenOptions server_listen_options = 0;
 
 		public bool init (Cancellable? cancellable = null) throws GLib.Error {
-			if (https) {
-				server = new Soup.Server (
-					Soup.SERVER_RAW_PATHS,       raw_paths,
-					Soup.SERVER_TLS_CERTIFICATE, tls_certificate);
-			} else {
-				server = new Soup.Server (
-					Soup.SERVER_RAW_PATHS,       raw_paths,
-					Soup.SERVER_TLS_CERTIFICATE, tls_certificate);
-			}
+			server = new Soup.Server (
+				Soup.SERVER_RAW_PATHS,       raw_paths,
+				Soup.SERVER_TLS_CERTIFICATE, tls_certificate);
 
 			// register a catch-all handler
 			server.add_handler (null, (server, msg, path, query, client) => {
