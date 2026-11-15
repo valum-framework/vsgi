@@ -15,7 +15,7 @@
  * along with Valum.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-using GLib;
+
 
 [Version (since = "0.3")]
 public abstract class VSGI.Handler : Object {

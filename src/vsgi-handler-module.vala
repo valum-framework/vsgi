@@ -15,7 +15,7 @@
  * along with Valum.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-using GLib;
+
 
 /**
  * Load custom {@link VSGI.Handler} implementations.

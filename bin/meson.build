@@ -6,7 +6,7 @@ vsgi_loader = executable(
         gobject_dep,
         gio_dep,
         gmodule_dep,
-        soup_dep,
+        libsoup_dep,
         vsgi_dep,
     ],
     install: true,

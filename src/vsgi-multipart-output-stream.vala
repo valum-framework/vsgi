@@ -15,7 +15,7 @@
  * along with Valum.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-using GLib;
+
 
 /**
  * Stream designed to produce multipart MIME messages.
@@ -43,7 +43,7 @@ public class VSGI.MultipartOutputStream : FilterOutputStream {
 		Object (base_stream: base_stream, boundary: boundary);
 	}
 
-	private uint8[] build_part (Soup.MessageHeaders part_headers) {
+	private uint8[] build_part (Headers part_headers) {
 		var part = new StringBuilder ("");
 
 		part.append_printf ("\r\n--%s\r\n", boundary);
@@ -64,20 +64,19 @@ public class VSGI.MultipartOutputStream : FilterOutputStream {
 	 * preparing the land for the body to be written.
 	 */
 	[Version (since = "0.4")]
-	public bool new_part (Soup.MessageHeaders? part_headers = null) throws IOError {
-		return base_stream.write_all (build_part (part_headers ?? new Soup.MessageHeaders (Soup.MessageHeadersType.MULTIPART)), null);
+	public bool new_part (Headers? part_headers = null) throws IOError {
+		return base_stream.write_all (build_part (part_headers ?? new Headers (HeadersType.MULTIPART)), null);
 	}
 
 	/**
 	 * @see VSGI.MultipartOutputStream.new_part
 	 */
 	[Version (since = "0.4")]
-	public async bool new_part_async (Soup.MessageHeaders part_headers,
+	public async bool new_part_async (Headers part_headers,
 	                                  int                 priority    = GLib.Priority.DEFAULT,
 	                                  Cancellable?        cancellable = null) throws Error {
 		size_t bytes_written;
-		return yield base_stream.write_all_async (build_part (part_headers ?? new Soup.MessageHeaders
-															  (Soup.MessageHeadersType.MULTIPART)), priority, cancellable, out bytes_written);
+		return yield base_stream.write_all_async (build_part (part_headers ?? new Headers (HeadersType.MULTIPART)), priority, cancellable, out bytes_written);
 	}
 
 	public override ssize_t write (uint8[] buffer, Cancellable? cancellable = null) throws IOError {

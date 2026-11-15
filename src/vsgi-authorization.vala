@@ -15,7 +15,7 @@
  * along with Valum.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-using GLib;
+
 
 /**
  * Hold the state of an 'Authorization' header and provide means to challenge

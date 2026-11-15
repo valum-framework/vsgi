@@ -15,7 +15,7 @@
  * along with Valum.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-using GLib;
+
 
 /**
  * Bounded input stream that provide a end-of-file behaviour when a a certain
@@ -30,8 +30,7 @@ public class VSGI.BoundedInputStream : FilterInputStream {
 	private int64 bytes_read = 0;
 
 	/**
-	 * The {@link int64} type is used to remain consistent with
-	 * {@link Soup.MessageHeaders.get_content_length}
+	 * The {@link int64} type is used to remain consistent with {@link Headers.get_content_length}.
 	 */
 	[Version (since = "0.3")]
 	public int64 content_length { construct; get; }

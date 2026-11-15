@@ -48,7 +48,7 @@ namespace VSGI {
 		live_reload = false;
 
 		try {
-			var parser = new OptionContext ("MODULE [-- SERVER_OPTION...]");
+			var parser = new OptionContext ("MODULE [-- SERVER_OPTION…]");
 			parser.set_summary ("Load a VSGI application written as a GModule and serve it using a supported\n" +
 					            "technology.\n" +
 								"\n" +
@@ -112,13 +112,13 @@ namespace VSGI {
 			try {
 				// setup live reloading
 				var file    = File.new_for_path (app_module.path);
-				var monitor = file.monitor(FileMonitorFlags.NONE);
+				var monitor = file.monitor (FileMonitorFlags.NONE);
 
 				Idle.add (() => {
-					message ("Monitoring '%s'...", file.get_path ());
+					message ("Monitoring '%s'…", file.get_path ());
 					monitor.changed.connect ((a, b, event) => {
 						if (event == FileMonitorEvent.CHANGES_DONE_HINT) {
-							message ("Reloading '%s'...", file.get_path ());
+							message ("Reloading '%s'…", file.get_path ());
 							app_module.unload ();
 							if (app_module.load ()) {
 								try {

@@ -15,7 +15,7 @@
  * along with Valum.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-using GLib;
+
 
 /**
  * Cookie-related utilities.
@@ -30,20 +30,21 @@ namespace VSGI.CookieUtils {
 	 * suitable for a cookie value which can the be verified with {@link VSGI.CookieUtils.verify}.
 	 *
 	 * {{{
-	 * CookieUtils.sign (cookie, ChecksumType.SHA512, "super-secret".data);
+	 * var signed_cookie = CookieUtils.sign (cookie, ChecksumType.SHA512, "super-secret".data);
 	 * }}}
 	 *
 	 * @param cookie        cookie to sign
 	 * @param checksum_type hash algorithm used to compute the HMAC
 	 * @param key           secret used to sign the cookie name and value
+	 * @return a signed cookie
 	 */
 	[Version (since = "0.3")]
-	public void sign (Soup.Cookie cookie, ChecksumType checksum_type, uint8[] key) {
+	public Cookie sign (Cookie cookie, ChecksumType checksum_type, uint8[] key) {
 		var checksum = Hmac.compute_for_string (checksum_type,
 		                                        key,
 		                                        Hmac.compute_for_string (checksum_type, key, cookie.@value) + cookie.name);
 
-		cookie.set_value (checksum + cookie.@value);
+		cookie.@value = checksum + cookie.@value;
 	}
 
 	/**
@@ -60,7 +61,7 @@ namespace VSGI.CookieUtils {
 	 * @return              true if the cookie is signed by the secret
 	 */
 	[Version (since = "0.3")]
-	public bool verify (Soup.Cookie cookie, ChecksumType checksum_type, uint8[] key, out string? @value) {
+	public bool verify (Cookie cookie, ChecksumType checksum_type, uint8[] key, out string? @value) {
 		var checksum_length = Hmac.compute_for_string (checksum_type, key, "").length;
 
 		if (cookie.@value.length < checksum_length) {

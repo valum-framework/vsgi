@@ -1,7 +1,7 @@
 shared_module(
     'vsgi-http',
     ['vsgi-http.vala'],
-    dependencies: [glib_dep, gobject_dep, gio_dep, soup_dep, vsgi_dep],
+    dependencies: [glib_dep, gobject_dep, gio_dep, libsoup_dep, vsgi_dep],
     install: true,
     install_dir: join_paths(
         get_option('libdir'),
@@ -17,7 +17,7 @@ shared_module(
         gobject_dep,
         gio_dep,
         gio_unix_dep,
-        soup_dep,
+        libsoup_dep,
         vsgi_dep,
     ],
     install: true,
@@ -49,7 +49,7 @@ if get_option('with_fcgi')
             gobject_dep,
             gio_dep,
             gio_unix_dep,
-            soup_dep,
+            libsoup_dep,
             vsgi_dep,
             fcgi,
             fcgi_vapi,
@@ -66,7 +66,7 @@ endif
 shared_module(
     'vsgi-scgi',
     'vsgi-scgi.vala',
-    dependencies: [glib_dep, gobject_dep, gio_dep, soup_dep, vsgi_dep],
+    dependencies: [glib_dep, gobject_dep, gio_dep, libsoup_dep, vsgi_dep],
     install: true,
     install_dir: join_paths(
         get_option('libdir'),

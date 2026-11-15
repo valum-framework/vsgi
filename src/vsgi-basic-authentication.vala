@@ -15,7 +15,7 @@
  * along with Valum.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-using GLib;
+
 
 /**
  * Parse and generate basic authentication headers according to RFC 7617.
@@ -37,13 +37,13 @@ public class VSGI.BasicAuthentication : Authentication {
 			return false;
 		}
 
-		if (!Soup.str_case_equal (header.slice (0, 5), "Basic")) {
+		if (!StringUtils.str_case_equal (header.slice (0, 5), "Basic")) {
 			return false;
 		}
 
 		var authorization_data = (string) Base64.decode (header.substring (6));
 
-		if (charset != null && !Soup.str_case_equal (charset, "UTF-8")) {
+		if (charset != null && !StringUtils.str_case_equal (charset, "UTF-8")) {
 			try {
 				authorization_data = convert (authorization_data, authorization_data.length, "UTF-8", charset);
 			} catch (ConvertError err) {
@@ -71,11 +71,10 @@ public class VSGI.BasicAuthentication : Authentication {
 
 	public override string to_authenticate_header () {
 		var auth_header = new StringBuilder ("Basic");
-		Soup.header_g_string_append_param_quoted (auth_header, " realm", realm);
+		HeadersUtils.header_g_string_append_param_quoted (auth_header, " realm", realm);
 		if (charset != null) {
-			Soup.header_g_string_append_param_quoted (auth_header, ", charset", charset);
+			HeadersUtils.header_g_string_append_param_quoted (auth_header, ", charset", charset);
 		}
 		return auth_header.str;
 	}
 }
-

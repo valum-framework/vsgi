@@ -15,10 +15,10 @@
  * along with Valum.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-using GLib;
+
 
 #if HAVE_MEMMEM
-private extern void* memmem ([CCode(type = "const void*", array_length_type = "size_t")] uint8[] haystack, [CCode(type = "const void*", array_length_type = "size_t")] uint8[] needle);
+private extern void* memmem ([CCode (type = "const void*", array_length_type = "size_t")] uint8[] haystack, [CCode(  type = "const void*", array_length_type = "size_t")] uint8[] needle);
 #else
 private void* memmem (uint8[] haystack, uint8[] needle) {
 	for (var i = 0; i < haystack.length - needle.length + 1; i++) {
@@ -65,8 +65,8 @@ public class VSGI.MultipartInputStream : FilterInputStream {
 	 *         otherwise
 	 */
 	[Version (since = "0.4")]
-	public bool next_part (out Soup.MessageHeaders part_headers, Cancellable? cancellable = null) throws IOError {
-		part_headers = new Soup.MessageHeaders (Soup.MessageHeadersType.MULTIPART);
+	public bool next_part (out Headers part_headers, Cancellable? cancellable = null) throws IOError {
+		part_headers = new Headers (HeadersType.MULTIPART);
 
 		// skip until the next part
 		string? line = null;
@@ -97,7 +97,7 @@ public class VSGI.MultipartInputStream : FilterInputStream {
 			headers.append_printf ("%s\r\n", line);
 		} while (line != "");
 
-		return Soup.headers_parse (headers.str, (int) headers.len, part_headers);
+		return HeadersUtils.headers_parse (headers.str, (int) headers.len, part_headers);
 	}
 
 	/**
@@ -106,7 +106,7 @@ public class VSGI.MultipartInputStream : FilterInputStream {
 	[Version (since = "0.4")]
 	public async bool next_part_async (int                     priority    = GLib.Priority.DEFAULT,
 	                                   Cancellable?            cancellable = null,
-	                                   out Soup.MessageHeaders part_headers) throws Error {
+	                                   out Headers part_headers) throws Error {
 		return next_part (out part_headers, cancellable);
 	}
 
@@ -130,14 +130,14 @@ public class VSGI.MultipartInputStream : FilterInputStream {
 		var needle_in_buffer = memmem (peek_buffer[0:bytes_read], needle.data);
 
 		if (needle_in_buffer != null) {
-			return data_base_stream.read (buffer[0:((uint8*) needle_in_buffer - (uint8*) peek_buffer)], cancellable);
+			return data_base_stream.read (buffer[0: ((uint8*) needle_in_buffer - (uint8*) peek_buffer)], cancellable);
 		}
 
 		// check for epilogue boundary
 		var epilogue_needle_in_buffer = memmem (peek_buffer[0:bytes_read], epilogue_needle.data);
 
 		if (epilogue_needle_in_buffer != null) {
-			return data_base_stream.read (buffer[0:((uint8*) epilogue_needle_in_buffer - (uint8*) peek_buffer)], cancellable);
+			return data_base_stream.read (buffer[0: ((uint8*) epilogue_needle_in_buffer - (uint8*) peek_buffer)], cancellable);
 		}
 
 		return data_base_stream.read (buffer, cancellable);

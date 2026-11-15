@@ -15,7 +15,7 @@
  * along with Valum.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-using GLib;
+
 
 [ModuleInit]
 public Type server_init (TypeModule type_module) {

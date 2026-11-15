@@ -15,7 +15,7 @@
  * along with Valum.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-using GLib;
+
 
 /**
  * Pipe data into a base and a tee streams, similarly to the UNIX 'tee' utility.

@@ -1,0 +1,4 @@
+enum VSGI.BodyEncoding {
+
+}
+
