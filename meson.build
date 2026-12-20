@@ -37,7 +37,7 @@ gobject_dep = dependency('gobject-2.0', version: '>=' + min_glib_version)
 gio_dep = dependency('gio-2.0', version: '>=' + min_glib_version)
 gio_unix_dep = dependency('gio-unix-2.0', version: '>=' + min_glib_version)
 gmodule_dep = dependency('gmodule-2.0', version: '>=' + min_glib_version)
-soup_dep = dependency('libsoup-2.4', version: '>=2.74')
+soup_dep = dependency('libsoup-3.0', version: '>=3.0')
 openssl_dep = dependency('openssl')
 posix_dep = meson.get_compiler('vala').find_library('posix')
 
